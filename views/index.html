@@ -1,0 +1,392 @@
+<!-- views/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buy Button</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+
+  <!-- Combined Styles from Both Indexes -->
+  <style>
+    /* ====== GLOBAL STYLES FROM BUY BUTTON ====== */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top right, #1a1a1a, #000000);
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    /* ====== NEON TEXT STYLES FROM BUY BUTTON ====== */
+    h1 {
+      font-size: 2em;
+      color: #00ffff;
+      text-align: center;
+      text-shadow:
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #00ffff,
+        0 0 80px #00ffff;
+      margin-bottom: 40px;
+      animation: neonGlow 0.1s ease-in-out infinite alternate;
+    }
+
+    /* ====== BUTTON STYLES FROM BUY BUTTON ====== */
+    .button {
+      padding: 20px 50px;
+      font-size: 1.5em;
+      color: #ffffff;
+      background: linear-gradient(45deg, #ff00ff, #00ffff);
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      box-shadow:
+        0 0 5px #ff00ff,
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 40px #00ffff,
+        0 0 80px #00ffff;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+      box-shadow:
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 30px #ff00ff,
+        0 0 50px #00ffff,
+        0 0 100px #00ffff;
+    }
+
+    .button:active {
+      transform: scale(0.95);
+      box-shadow:
+        0 0 3px #ff00ff,
+        0 0 6px #ff00ff,
+        0 0 12px #ff00ff,
+        0 0 24px #00ffff,
+        0 0 48px #00ffff;
+    }
+
+    /* ====== ANIMATED BACKGROUND ELEMENTS FROM BUY BUTTON ====== */
+    .background-element {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 20s infinite linear;
+    }
+
+    .background-element.one {
+      width: 200px;
+      height: 200px;
+      background: #ff00ff;
+      top: -50px;
+      left: -50px;
+      animation-duration: 25s;
+    }
+
+    .background-element.two {
+      width: 150px;
+      height: 150px;
+      background: #00ffff;
+      bottom: -30px;
+      right: -30px;
+      animation-duration: 30s;
+    }
+
+    /* ====== KEYFRAMES FROM BUY BUTTON ====== */
+    @keyframes neonGlow {
+      from {
+        text-shadow:
+          0 0 5px #00ffff,
+          0 0 10px #00ffff,
+          0 0 20px #00ffff,
+          0 0 40px #00ffff,
+          0 0 80px #00ffff;
+      }
+      to {
+        text-shadow:
+          0 0 10px #00ffff,
+          0 0 20px #00ffff,
+          0 0 30px #00ffff,
+          0 0 60px #00ffff,
+          0 0 120px #00ffff;
+      }
+    }
+
+    @keyframes float {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(100px, 100px);
+      }
+    }
+
+    /* ====== CONTENT STYLES FROM BUY BUTTON ====== */
+    .content {
+      text-align: center;
+      z-index: 2; /* Ensure content is above background elements */
+      position: relative;
+    }
+
+    /* ====== PAYMENT LOGOS STYLES FROM BUY BUTTON ====== */
+    .payment-logos {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 20px;
+      background: rgba(0, 255, 255, 0.1);
+      border: 2px solid #00ffff;
+      border-radius: 30px;
+      box-shadow:
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+      animation: stripeGlow 3s ease-in-out infinite alternate;
+    }
+
+    .payment-logos img {
+      height: 30px;
+      filter: drop-shadow(0 0 5px #00ffff) drop-shadow(0 0 10px #00ffff);
+      transition: transform 0.3s;
+    }
+
+    .payment-logos img:hover {
+      transform: scale(1.2);
+    }
+
+    /* ====== STRIPE GLOW ANIMATION FROM BUY BUTTON ====== */
+    @keyframes stripeGlow {
+      from {
+        border-color: #00ffff;
+        background: rgba(0, 255, 255, 0.1);
+      }
+      to {
+        border-color: #ff00ff;
+        background: rgba(255, 0, 255, 0.1);
+      }
+    }
+
+    /* ====== FUTURISTIC BACKGROUND FROM PROTECTED CONTENT SERVER ====== */
+    .futuristic-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2; /* Ensure it's behind other background elements */
+      overflow: hidden;
+      background: #000000;
+    }
+    .futuristic-background::before {
+      content: '𓂀 𓀀 𓃰 𓄿 𓅓 𓆑 𓆣 𓇳 𓈖 𓉻 𓊽 𓋴 𓌷 𓍑 𓎼 𓏇 𓐍 𓁿 𓃂 𓄿 𓅱 𓆑 𓇯 𓈇 𓉿 𓊪 𓋹 𓌂 𓍬 𓎛 𓏥 𓐛 ';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 200px;
+      line-height: 1.2;
+      text-align: center;
+      color: #00ffff;
+      opacity: 0.05;
+      animation: flicker 3.3s infinite linear alternate;
+      white-space: pre-wrap;
+      max-width: 1000px;
+      overflow: hidden;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.02; color: #00ffff; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.1; color: #ff00ff; transform: translate(-50%, -50%) scale(1.05); }
+      100% { opacity: 0.05; color: #00ffff; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* ====== FUTURISTIC NEON MODERN CONFETTI LOGO FROM PROTECTED CONTENT SERVER ====== */
+    .logo-container {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 3; /* Ensure it's above other elements */
+      font-family: 'Orbitron', sans-serif;
+    }
+    .one-dollar-logo {
+      display: inline-block;
+      font-size: 3em;
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 10px #ff0, 0 0 15px #f0f;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    /* Keyframes to cycle through "O N E D O L L A R" confetti letters */
+    @keyframes confettiOneDollar {
+      0% { content: "O"; }
+      5% { content: "O N"; }
+      10% { content: "O N E"; }
+      15% { content: "O N E  D"; }
+      20% { content: "O N E  D O"; }
+      25% { content: "O N E  D O L"; }
+      30% { content: "O N E  D O L L"; }
+      35% { content: "O N E  D O L L A"; }
+      40% { content: "O N E  D O L L A R"; }
+      50% { content: "O N E  D O L L A R"; }
+      60% { content: "O N E  D O L L A R"; opacity: 1; }
+      80% { opacity: 0; }
+      100% { content: ""; opacity: 0; }
+    }
+
+    .one-dollar-logo::after {
+      content: "";
+      animation: confettiOneDollar 9s infinite;
+      white-space: pre;
+    }
+
+    /* Confetti simulation: Falling neon particles */
+    .confetti {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes fallConfetti {
+      0% { transform: translate(-50%, -100%) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, 150%) rotate(720deg); opacity: 0; }
+    }
+
+    .confetti::before, .confetti::after {
+      content: "➀";
+      position: absolute;
+      font-size: 6.0em;
+      color: #ff00ff;
+      animation: fallConfetti 9s linear infinite;
+    }
+    .confetti::after {
+      content: "💲";
+      left: 30px;
+      font-size: 6.em;
+      color: #00ffff;
+      animation-duration: 11s;
+    }
+
+    /* ====== STRIPE PAYMENT BADGE STYLES ====== */
+    .stripe-logos {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 45px; /* Increased from 15px to 45px */
+      padding: 30px 60px; /* Increased from 10px 20px to 30px 60px */
+      background: rgba(0, 255, 255, 0.1);
+      border: 2px solid #00ffff;
+      border-radius: 90px; /* Increased from 30px to 90px */
+      box-shadow:
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+      animation: stripeGlow 3s ease-in-out infinite alternate;
+      z-index: 2; /* Ensure it's above background elements */
+    }
+
+    .stripe-logos img {
+      height: 90px; /* Increased from 30px to 90px */
+      filter: drop-shadow(0 0 5px #00ffff) drop-shadow(0 0 10px #00ffff);
+      transition: transform 0.3s;
+    }
+
+    .stripe-logos img:hover {
+      transform: scale(1.2);
+    }
+
+    /* ====== ADDITIONAL STYLES FROM PROTECTED CONTENT SERVER ====== */
+    /* You can add any additional styles here if needed */
+
+    /* Responsive Design from Both Indexes */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .button {
+        padding: 10px 30px;
+        font-size: 1.2em;
+      }
+
+      .background-element.one {
+        width: 100px;
+        height: 100px;
+        top: -30px;
+        left: -30px;
+      }
+
+      .background-element.two {
+        width: 80px;
+        height: 80px;
+        bottom: -20px;
+        right: -20px;
+      }
+
+      .payment-logos {
+        padding: 8px 16px;
+        gap: 10px;
+      }
+
+      .payment-logos img {
+        height: 25px;
+      }
+
+      .stripe-logos {
+        padding: 24px 48px; /* Increased from 8px 16px to 24px 48px */
+        gap: 45px; /* Increased from 10px to 45px */
+      }
+
+      .stripe-logos img {
+        height: 75px; /* Increased from 25px to 75px */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Futuristic Background from Protected Content Server -->
+  <div class="futuristic-background"></div>
+
+  <!-- Add the top One Dollar (confetti) logo from Protected Content Server -->
+  <div class="logo-container">
+    <div class="one-dollar-logo"></div>
+    <div class="confetti"></div>
+  </div>
+
+  <!-- Main Content from Buy Button -->
+  <div class="content">
+    <h1>DISCLAIMER: A SINGLE CODE ALLOWS TO DOWNLOAD CONTENT FROM ANY FOLDER. ONE TIME ONLY.</h1>
+    <form action="/create-checkout-session" method="POST">
+      <button class="button" type="submit">$1.00 = One Download (Instant Download)</button>
+    </form>
+  </div>
+
+  <!-- Optional: Additional Scripts from Protected Content Server -->
+  <!-- If you have any scripts from the first index that you want to include, add them here -->
+</body>
+</html>
